@@ -1,7 +1,6 @@
 import streamlit as st
 import pandas as pd
-import random
-from datetime import datetime, timedelta
+from datetime import datetime
 import requests
 
 API_KEY = "kdp_765bc45c895183e9ca7278d4b35d96d207081db4ed98323edcc7fe9bbfa13d5a"
@@ -26,11 +25,14 @@ def fetch_transaction(address):
         amount_sent = float(condition.get("amountSent",0))   
 
         if amount_received > 0:
+            
             condition_type = "RECIEVED"
             amount = amount_received
-        else:
+
+        else:     
             condition_type = "SENT"
             amount = amount_sent
+
         timegot = condition.get("blockTime")
 
         if timegot is not None:
@@ -44,8 +46,7 @@ def fetch_transaction(address):
 
             "Timestamp": timeconvert,
             "Type": condition_type,
-            "Amount": f"{amount:+.2f} KAS",
-            "Sender/Reciver": condition.get("counterpartyAddress","Unknown")
+            "Amount": f"{amount:+.2f} KAS"
         })
 
 
@@ -53,33 +54,12 @@ def fetch_transaction(address):
     return pd.DataFrame(rows)
 
 
-
-
-# def gen_transaction(wallet, n=10):
-#     typ = []
-#     for i in range(n):
-#         type_typ = random.choice(["RECIEVED","SENT"])
-#         amount = round(random.uniform(99,2980),2)
-#         otherwallet = random.choice([w for w in wallets if w != wallet])
-#         timestamp = datetime.now() - timedelta(minutes=random.randint(0,1000))
-
-#         if type_typ == "SENT":
-#             amount = -amount
-#         typ.append({
-#             "Timestamp": timestamp.strftime("%Y-%m-%d %H:%M:%S"),
-#             "Type": type_typ,
-#             "Amount": f"{amount:+.2f} KAS",
-#             "Sender/Reciver": otherwallet,
-#         })
-#     return pd.DataFrame(typ)
-
-
         
 wallet_input = st.text_input("Enter Kaspa Wallet Address")
 
 if wallet_input:
 
-        st.subheader(f"Recent transactions for {wallet_input}")
+        st.subheader("Recent Transaction Results:")
         data_show = fetch_transaction(wallet_input)
         # st.dataframe(data_show)
 
