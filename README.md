@@ -30,6 +30,3 @@ This project demonstrates Kaspa’s high-speed blockchain capabilities, making i
 
 ## DEMO
 ![Failed to load](image-1.png)
-
-## DEMO Video
-![Failed to load](video.mp4)
